@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фильмы</title>
+</head>
+
+<body>
+
+    <h1>Фильмы</h1>
+
+    {% if movies is not empty %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Год</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for movie in movies %}
+            <tr>
+                <td>{{ movie.id }}</td>
+                <td>{{ movie.title }}</td>
+                <td>{{ movie.year }}</td>
+                <td><a href="{{ path('app_movie_show', {'id': movie.id}) }}">Описание фильма</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>фильмы не найдены.</p>
+    {% endif %}
+
+    <div>
+        <a href="{{ path('app_movie_base') }}" class="btn btn-secondary">
+            Назад
+        </a>
+    </div>
+
+</body>
+
+</html>

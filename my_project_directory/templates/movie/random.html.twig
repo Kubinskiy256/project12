@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container mt-4">
+        <h1>Рандом фильм</h1>
+        <h2>{{ movie.title }}</h2>
+        <p>Дата выпуска: {{ movie.year }}</p>
+
+        <div>
+            <div>
+                <h5>Описание фильма</h5>
+                <p>{{ movie.description ?? 'Нет описания' }}</p>
+            </div>
+        </div>
+
+        <div>
+            <a href="{{ path('app_movie_base') }}" >
+            Назад
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>
